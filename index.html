@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tushar Birla | Aspiring Software Developer</title>
+  <meta name="description" content="Portfolio of Tushar Birla, a second-year B.Tech CSBS student at MITS, learning software development." />
+
+  <!-- Prevents a flash of the wrong theme: runs before the page paints -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.setAttribute("data-theme", saved);
+      // "js" class lets the CSS hide reveal-elements only when JavaScript is running
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <!-- Google Font (Inter) + Font Awesome icons (both loaded from a CDN, no install needed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Tushar<span>.</span>B</a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#achievements" class="nav-link">Highlights</a></li>
+          <li><a href="#resume" class="nav-link">Resume</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Light / dark mode toggle -->
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme">
+          <i class="fa-solid fa-sun icon-sun"></i><i class="fa-solid fa-moon icon-moon"></i>
+        </button>
+        <!-- Hamburger button (only visible on small screens) -->
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars icon-open"></i><i class="fa-solid fa-xmark icon-close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Welcome to my portfolio</p>
+          <h1>Hi, I'm <span class="gradient-text">Tushar Birla.</span></h1>
+
+          <!-- The typing effect writes text into the span below (see js/script.js) -->
+          <p class="typing-line">I'm a <span class="typed" id="typed"></span><span class="cursor">|</span></p>
+
+          <p class="subtitle">Aspiring Software Developer | CSBS Student | Tech Enthusiast</p>
+
+          <p class="hero-desc">
+            I'm a second-year Computer Science and Business Systems student at Madhav Institute of
+            Technology and Science. I'm passionate about technology, programming, and building
+            solutions to real-world problems. I'm continuously learning new technologies and
+            developing my skills through hands-on projects.
+          </p>
+
+          <div class="btn-row">
+            <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-laptop-code"></i> View My Projects</a>
+            <!-- data-resume-link: script.js makes this download the resume (or show a friendly message) -->
+            <a href="assets/resume.pdf" class="btn btn-outline" data-resume-link download="Tushar_Birla_Resume.pdf">
+              <i class="fa-solid fa-download"></i> Download Resume
+            </a>
+          </div>
+
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/tusharbirla12" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/25cb1tu137-commits" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:birlatushar2@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Profile picture. To change it, replace assets/profile.jpg (keep the same name) -->
+        <div class="hero-photo reveal">
+          <div class="photo-ring">
+            <img src="assets/profile.jpg" alt="Portrait of Tushar Birla" width="600" height="600" fetchpriority="high" />
+          </div>
+          <div class="float-chip chip-1"><i class="fa-solid fa-code"></i> Learning to code</div>
+          <div class="float-chip chip-2"><i class="fa-solid fa-graduation-cap"></i> B.Tech CSBS</div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Get to know me</p>
+          <h2>About <span class="gradient-text">Me</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass about-text reveal">
+            <p>
+              I'm currently pursuing a <strong>B.Tech in Computer Science and Business Systems</strong>
+              and I'm in my <strong>second year</strong>. Technology has always fascinated me, and I'm
+              enjoying discovering how software can be used to solve everyday problems.
+            </p>
+            <p>
+              I'm interested in <strong>software development, problem-solving, and emerging
+              technologies</strong>. I like learning new programming languages and turning what I learn
+              into small, practical projects, because building things is the best way for me to
+              understand them.
+            </p>
+            <p>
+              I'm still early in my journey, and I'm looking for opportunities to
+              <strong>learn, collaborate, and gain practical experience</strong>. If you'd like to
+              connect, I'd love to hear from you.
+            </p>
+          </div>
+
+          <div class="about-facts reveal">
+            <div class="glass fact"><i class="fa-solid fa-graduation-cap"></i><div><span>Studying</span><strong>B.Tech CSBS</strong></div></div>
+            <div class="glass fact"><i class="fa-solid fa-calendar-days"></i><div><span>Current year</span><strong>Second Year</strong></div></div>
+            <div class="glass fact"><i class="fa-solid fa-location-dot"></i><div><span>Location</span><strong>India</strong></div></div>
+            <div class="glass fact"><i class="fa-solid fa-seedling"></i><div><span>Focus</span><strong>Learning &amp; building</strong></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">My academic journey</p>
+          <h2><span class="gradient-text">Education</span></h2>
+        </div>
+
+        <!-- Timeline layout: a vertical line with a dot and one card -->
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="glass edu-card">
+              <div class="edu-top">
+                <div class="edu-icon"><i class="fa-solid fa-building-columns"></i></div>
+                <div>
+                  <h3>Madhav Institute of Technology and Science</h3>
+                  <p class="muted">Bachelor of Technology (B.Tech)</p>
+                </div>
+              </div>
+              <ul class="edu-details">
+                <li><i class="fa-solid fa-book-open"></i> Computer Science and Business Systems (CSBS)</li>
+                <li><i class="fa-solid fa-layer-group"></i> Second Year</li>
+                <li><i class="fa-solid fa-star"></i> CGPA: 6.7</li>
+              </ul>
+              <span class="badge">Currently pursuing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What I'm learning</p>
+          <h2>Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-sub">These are the technologies I'm learning and practising right now. I'm a student, and I'm improving every day.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Each group is one glass card. Add or remove <li> items freely. -->
+          <div class="glass skill-group reveal">
+            <h3><i class="fa-solid fa-terminal"></i> Programming Languages</h3>
+            <ul class="skill-list">
+              <li><i class="fa-solid fa-c"></i> C</li>
+              <li><i class="fa-solid fa-code"></i> C++</li>
+              <li><i class="fa-brands fa-python"></i> Python</li>
+              <li><i class="fa-brands fa-java"></i> Java</li>
+            </ul>
+          </div>
+
+          <div class="glass skill-group reveal">
+            <h3><i class="fa-solid fa-globe"></i> Web Development</h3>
+            <ul class="skill-list">
+              <li><i class="fa-brands fa-html5"></i> HTML</li>
+              <li><i class="fa-brands fa-css3-alt"></i> CSS</li>
+              <li><i class="fa-brands fa-js"></i> JavaScript</li>
+              <li><i class="fa-solid fa-mobile-screen-button"></i> Responsive Web Design</li>
+            </ul>
+          </div>
+
+          <div class="glass skill-group reveal">
+            <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools &amp; Technologies</h3>
+            <ul class="skill-list">
+              <li><i class="fa-brands fa-git-alt"></i> Git</li>
+              <li><i class="fa-brands fa-github"></i> GitHub</li>
+              <li><i class="fa-solid fa-code"></i> VS Code</li>
+            </ul>
+          </div>
+
+          <div class="glass skill-group reveal">
+            <h3><i class="fa-solid fa-lightbulb"></i> Core Concepts</h3>
+            <ul class="skill-list">
+              <li><i class="fa-solid fa-sitemap"></i> Data Structures &amp; Algorithms <em>(learning)</em></li>
+              <li><i class="fa-solid fa-cubes"></i> Object-Oriented Programming</li>
+              <li><i class="fa-solid fa-puzzle-piece"></i> Problem Solving</li>
+              <li><i class="fa-solid fa-database"></i> Database Fundamentals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What I'm building</p>
+          <h2>My <span class="gradient-text">Projects</span></h2>
+          <p class="section-sub">These are learning projects I'm planning and working towards. I'll replace them with my finished work and real repository links as I complete them.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1 -->
+          <article class="glass project-card reveal">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-id-card"></i></div>
+              <span class="badge badge-warn">Learning Project</span>
+            </div>
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive personal portfolio website to showcase my academic background, technical skills, projects, and contact information.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <!-- Replace the href below with your real repository link when the project is ready -->
+            <a href="https://github.com/25cb1tu137-commits" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-outline" title="Repository link coming soon: opens my GitHub profile">
+              <i class="fa-brands fa-github"></i> GitHub Profile
+            </a>
+          </article>
+
+          <!-- PROJECT 2 -->
+          <article class="glass project-card reveal">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-user-graduate"></i></div>
+              <span class="badge badge-warn">Planned Project</span>
+            </div>
+            <h3>Student Management System</h3>
+            <p>A beginner-friendly application designed to manage student records, academic information, and basic student details.</p>
+            <ul class="tags"><li>Python</li><li>MySQL</li></ul>
+            <a href="https://github.com/25cb1tu137-commits" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-outline" title="Repository link coming soon: opens my GitHub profile">
+              <i class="fa-brands fa-github"></i> GitHub Profile
+            </a>
+          </article>
+
+          <!-- PROJECT 3 -->
+          <article class="glass project-card reveal">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-list-check"></i></div>
+              <span class="badge badge-warn">Planned Project</span>
+            </div>
+            <h3>To-Do List Web Application</h3>
+            <p>A simple task management application that allows users to add, delete, and track daily tasks with an interactive interface.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a href="https://github.com/25cb1tu137-commits" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-outline" title="Repository link coming soon: opens my GitHub profile">
+              <i class="fa-brands fa-github"></i> GitHub Profile
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Where I am right now</p>
+          <h2>Academic <span class="gradient-text">Highlights</span></h2>
+        </div>
+
+        <div class="ach-grid">
+          <div class="glass ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-graduation-cap"></i></div><p>Pursuing B.Tech in Computer Science and Business Systems.</p></div>
+          <div class="glass ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-brain"></i></div><p>Developing foundational programming and problem-solving skills.</p></div>
+          <div class="glass ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-compass"></i></div><p>Exploring software development through hands-on learning.</p></div>
+          <div class="glass ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-hammer"></i></div><p>Building practical projects to strengthen technical knowledge.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESUME ================= -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Know me better</p>
+          <h2>My <span class="gradient-text">Resume</span></h2>
+          <p class="section-sub">Want to know more about my academic background, skills, and experience? Download my resume.</p>
+        </div>
+
+        <div class="glass resume-card reveal">
+          <div class="btn-row center">
+            <a href="assets/resume.pdf" class="btn btn-primary" data-resume-link download="Tushar_Birla_Resume.pdf">
+              <i class="fa-solid fa-file-arrow-down"></i> Download Resume PDF
+            </a>
+            <button class="btn btn-outline" id="previewBtn" type="button">
+              <i class="fa-solid fa-eye"></i> <span id="previewLabel">Preview Resume</span>
+            </button>
+          </div>
+
+          <!-- The preview area stays hidden until "Preview Resume" is clicked -->
+          <div class="resume-preview" id="resumePreview" hidden>
+            <!-- The PDF viewer is added here by script.js only if the PDF exists -->
+            <div id="pdfHolder"></div>
+
+            <!-- Friendly placeholder shown when assets/resume.pdf has not been added yet -->
+            <div class="resume-placeholder" id="resumePlaceholder" hidden>
+              <i class="fa-regular fa-file-pdf"></i>
+              <h3>Resume coming soon</h3>
+              <p>My resume PDF hasn't been uploaded yet. In the meantime, feel free to reach out by email or LinkedIn.</p>
+              <a href="#contact" class="btn btn-small btn-primary">Contact Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Let's connect</p>
+          <h2>Get In <span class="gradient-text">Touch</span></h2>
+          <p class="section-sub">I'm open to learning opportunities, internships, and collaboration. Say hello!</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass contact-info reveal">
+            <h3>Contact details</h3>
+            <p class="muted">Email: <a href="mailto:birlatushar2@gmail.com" class="link">birlatushar2@gmail.com</a></p>
+            <div class="contact-buttons">
+              <a href="mailto:birlatushar2@gmail.com" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Send an Email</a>
+              <a href="https://www.linkedin.com/in/tusharbirla12" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-brands fa-linkedin-in"></i> LinkedIn Profile</a>
+              <a href="https://github.com/25cb1tu137-commits" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub Profile</a>
+            </div>
+          </div>
+
+          <form class="glass contact-form reveal" id="contactForm" novalidate>
+            <h3>Send a message</h3>
+            <p class="demo-note"><i class="fa-solid fa-circle-info"></i> This form is a frontend demo (no server). Submitting it opens your email app with the message pre-filled, addressed to me.</p>
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What is this about?" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+            <p class="form-status" id="formStatus" role="status"></p>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Designed &amp; Built by Tushar Birla</p>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/tusharbirla12" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/25cb1tu137-commits" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:birlatushar2@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="copy">&copy; <span id="year">2026</span> Tushar Birla. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back-to-top button (appears after you scroll down) -->
+  <button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- Small pop-up message (used for the "resume not added yet" notice) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+/* =====================================================
+   PORTFOLIO STYLES  -  Tushar Birla
+   Simple white + blue design. No hover effects.
+   To change the blue, edit --blue below.
+   ===================================================== */
+
+/* ---------- 1. COLOURS ---------- */
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-alt: #f3f7ff;        /* very light blue for alternate sections */
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --blue: #1d4ed8;
+  --blue-soft: #e8f0ff;     /* pale blue used for tags and icon backgrounds */
+  --border: #d6e2f7;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-alt: #0f1a30;
+  --card: #111d38;
+  --text: #e6edf9;
+  --muted: #a3b3d1;
+  --blue: #60a5fa;
+  --blue-soft: #1a2a4d;
+  --border: #25365a;
+}
+
+/* ---------- 2. BASE ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+i { color: var(--blue); }
+
+.container { width: min(1100px, 92%); margin-inline: auto; }
+.muted { color: var(--muted); }
+.link { color: var(--blue); text-decoration: underline; }
+.gradient-text { color: var(--blue); }   /* class name kept from before; now just plain blue */
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* ---------- 3. NAVBAR ---------- */
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-size: 1.3rem; font-weight: 800; }
+.logo span { color: var(--blue); }
+
+.nav-links { display: flex; gap: 22px; }
+.nav-link { font-size: 0.92rem; font-weight: 500; color: var(--muted); padding: 6px 0; border-bottom: 2px solid transparent; }
+/* .active is added by JavaScript for the section you are viewing */
+.nav-link.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+.nav-actions { display: flex; gap: 8px; }
+.icon-btn { width: 38px; height: 38px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); cursor: pointer; font-size: 1rem; }
+.menu-btn { display: none; }
+
+/* Both icons sit in the button; CSS shows the right one */
+.icon-sun, .icon-close { display: none; }
+[data-theme="dark"] .icon-sun { display: inline-block; }
+[data-theme="dark"] .icon-moon { display: none; }
+.menu-btn[aria-expanded="true"] .icon-open { display: none; }
+.menu-btn[aria-expanded="true"] .icon-close { display: inline-block; }
+
+/* ---------- 4. BUTTONS ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; border-radius: 8px; font: inherit; font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; border: 2px solid var(--blue);
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary i { color: #fff; }
+[data-theme="dark"] .btn-primary { color: #0b1220; }
+[data-theme="dark"] .btn-primary i { color: #0b1220; }
+.btn-outline { background: transparent; color: var(--blue); }
+.btn-small { padding: 8px 16px; font-size: 0.85rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-row.center { justify-content: center; }
+
+/* ---------- 5. SECTIONS ---------- */
+.section { padding: 80px 0; }
+#about, #skills, #achievements, #contact { background: var(--bg-alt); }
+
+.section-head { text-align: center; margin-bottom: 40px; }
+.eyebrow { color: var(--blue); font-weight: 600; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; }
+.section-head h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.25; }
+.section-sub { max-width: 620px; margin: 10px auto 0; color: var(--muted); }
+
+/* Plain card: white box with a thin border (the class name "glass" is kept from before) */
+.glass { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+
+.badge { display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; color: var(--blue); background: var(--blue-soft); }
+
+/* ---------- 6. HERO ---------- */
+.hero { padding: 120px 0 80px; }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; margin: 6px 0 12px; }
+.typing-line { font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 600; min-height: 2em; }
+.typed { color: var(--blue); }
+.cursor { color: var(--blue); animation: blink 0.9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.subtitle { color: var(--muted); font-weight: 500; margin-bottom: 14px; }
+.hero-desc { color: var(--muted); max-width: 560px; margin-bottom: 26px; }
+
+.social-row { display: flex; gap: 10px; margin-top: 24px; }
+.social-row a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: var(--card); }
+
+.hero-photo { display: flex; justify-content: center; }
+.photo-ring { width: clamp(230px, 30vw, 340px); aspect-ratio: 1; border-radius: 50%; border: 5px solid var(--blue); padding: 6px; background: var(--card); }
+.photo-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.float-chip, .scroll-hint { display: none; }  /* decorative extras removed to keep things simple */
+
+/* ---------- 7. ABOUT ---------- */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+.about-text { padding: 30px; }
+.about-text p + p { margin-top: 14px; }
+.about-text p { color: var(--muted); }
+.about-text strong { color: var(--text); }
+.about-facts { display: grid; gap: 14px; }
+.fact { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
+.fact i { font-size: 1.2rem; width: 26px; text-align: center; }
+.fact span { display: block; font-size: 0.78rem; color: var(--muted); }
+
+/* ---------- 8. EDUCATION ---------- */
+.timeline { position: relative; max-width: 740px; margin: 0 auto; padding-left: 36px; }
+.timeline::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--blue); }
+.timeline-dot { position: absolute; left: -36px; top: 28px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 4px solid var(--blue); }
+.timeline-item { position: relative; }
+.edu-card { padding: 26px; }
+.edu-top { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+.edu-icon { width: 52px; height: 52px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; font-size: 1.4rem; background: var(--blue-soft); }
+.edu-card h3 { font-size: 1.15rem; line-height: 1.35; }
+.edu-details { display: grid; gap: 8px; margin-bottom: 18px; color: var(--muted); }
+.edu-details i { width: 22px; }
+
+/* ---------- 9. SKILLS ---------- */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.skill-group { padding: 24px; }
+.skill-group h3 { font-size: 1.02rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.skill-list { display: grid; gap: 8px; }
+.skill-list li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; background: var(--blue-soft); font-size: 0.92rem; font-weight: 500; }
+.skill-list li i { font-size: 1.15rem; width: 24px; text-align: center; }
+.skill-list em { color: var(--muted); font-size: 0.8rem; }
+
+/* ---------- 10. PROJECTS ---------- */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+.project-card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.project-top { display: flex; justify-content: space-between; align-items: center; }
+.project-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; font-size: 1.3rem; background: var(--blue-soft); }
+.project-card h3 { font-size: 1.15rem; }
+.project-card p { color: var(--muted); font-size: 0.93rem; flex-grow: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { padding: 3px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; color: var(--blue); background: var(--blue-soft); }
+.project-card .btn { align-self: flex-start; }
+
+/* ---------- 11. HIGHLIGHTS ---------- */
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.ach-card { padding: 26px 22px; text-align: center; }
+.ach-icon { width: 58px; height: 58px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; font-size: 1.4rem; background: var(--blue-soft); }
+.ach-card p { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- 12. RESUME ---------- */
+.resume-card { padding: 32px; max-width: 880px; margin: 0 auto; }
+.resume-preview { margin-top: 26px; }
+.resume-preview iframe { width: 100%; height: 620px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.resume-placeholder { text-align: center; padding: 40px 20px; border: 2px dashed var(--border); border-radius: 10px; }
+.resume-placeholder i { font-size: 2.6rem; margin-bottom: 10px; }
+.resume-placeholder h3 { margin-bottom: 6px; }
+.resume-placeholder p { color: var(--muted); max-width: 420px; margin: 0 auto 18px; }
+[hidden] { display: none !important; }
+
+/* ---------- 13. CONTACT ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+.contact-info, .contact-form { padding: 28px; }
+.contact-info h3, .contact-form h3 { margin-bottom: 10px; font-size: 1.15rem; }
+.contact-buttons { display: grid; gap: 10px; margin-top: 18px; }
+.contact-buttons .btn { justify-content: center; }
+.demo-note { font-size: 0.82rem; color: var(--muted); background: var(--blue-soft); padding: 10px 14px; border-radius: 8px; margin-bottom: 6px; }
+.contact-form label { display: block; font-size: 0.85rem; font-weight: 600; margin: 14px 0 5px; }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 10px 14px; border-radius: 8px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); resize: vertical;
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.contact-form .btn { margin-top: 18px; }
+.form-status { min-height: 1.4em; margin-top: 12px; font-size: 0.88rem; color: #dc2626; }
+.form-status.ok { color: #16a34a; }
+
+/* ---------- 14. FOOTER ---------- */
+.footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; }
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.footer .social-row { margin: 0; }
+.copy { color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- 15. BACK-TO-TOP + TOAST ---------- */
+.back-top {
+  position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; z-index: 90;
+  background: var(--blue); display: none;
+}
+.back-top i { color: #fff; }
+[data-theme="dark"] .back-top i { color: #0b1220; }
+.back-top.show { display: block; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 120;
+  max-width: 90%; padding: 12px 20px; border-radius: 8px; font-size: 0.92rem; text-align: center;
+  background: var(--card); color: var(--text); border: 1px solid var(--blue); display: none;
+}
+.toast.show { display: block; }
+
+/* ---------- 16. RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-photo { order: -1; }
+  .hero-text { text-align: center; }
+  .hero-desc { margin-inline: auto; }
+  .btn-row, .social-row { justify-content: center; }
+  .section { padding: 64px 0; }
+}
+
+@media (max-width: 860px) {
+  .menu-btn { display: inline-block; }
+  /* Mobile menu: hidden until the hamburger adds the .open class */
+  .nav-links { display: none; position: fixed; top: 64px; left: 0; width: 100%; flex-direction: column; gap: 0; padding: 8px 4%; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .nav-link { padding: 12px 0; border-bottom: none; }
+}
+
+@media (max-width: 560px) {
+  .resume-card, .contact-info, .contact-form, .about-text { padding: 22px 18px; }
+  .resume-preview iframe { height: 420px; }
+  .btn { width: 100%; justify-content: center; }
+  .btn-small { width: auto; }
+  .edu-top { flex-direction: column; text-align: center; }
+}
